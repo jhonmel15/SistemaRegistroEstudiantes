@@ -14,16 +14,24 @@ public class EstudianteService
         _repository = repository;
     }
 
-    public Task<List<Estudiante>> ObtenerTodos()
-    {
-        return _repository.ObtenerTodos();
+    public async Task<List<EstudianteResponseDto>> ObtenerTodos()
+    { 
+     var estudiantes = await _repository.ObtenerTodos();
+     return estudiantes.Select(ToResponseDto).ToList();
     }
 
-    public Task<Estudiante?> ObtenerPorId(Guid id)
+    public async Task<EstudianteResponseDto?> ObtenerPorId(Guid id)
     {
-        return _repository.ObtenerPorId(id);
+     var estudiante = await _repository.ObtenerPorId(id);
+     return estudiante is null ? null : ToResponseDto(estudiante);
     }
 
+    public async Task<List<EstudianteResponseDto>> ObtenerPorEdad(int edad)
+    {
+     var estudiantes = await _repository.ObtenerPorEdad(edad);
+     return estudiantes.Select(ToResponseDto).ToList();
+    }
+    
     public async Task<(Estudiante? Estudiante, string? Error)> Crear(
         EstudianteCreateDto dto)
     {
@@ -138,10 +146,6 @@ public class EstudianteService
         return true;
     }
 
-    public Task<List<Estudiante>> ObtenerPorEdad(int edad)
-    {
-        return _repository.ObtenerPorEdad(edad);
-    }
 
     public async Task<(Estudiante? Estudiante, string? Error)> ActualizarCarrera(
         Guid id,
@@ -165,4 +169,19 @@ public class EstudianteService
 
         return (estudiante, null);
     }
+
+    private static EstudianteResponseDto ToResponseDto(Estudiante estudiante)
+    
+    {
+     return new EstudianteResponseDto
+    {
+        Id = estudiante.Id,
+        Nombre = estudiante.Nombre,
+        Apellido = estudiante.Apellido,
+        Matricula = estudiante.Matricula,
+        Carrera = estudiante.Carrera,
+        Edad = estudiante.Edad
+    };
+    }
+
 }
