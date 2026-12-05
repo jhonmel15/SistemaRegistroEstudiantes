@@ -23,6 +23,17 @@ public class EstudianteController : ControllerBase
         return Ok(estudiantes);
     }
 
+    [HttpGet("por-edad")]
+    public async Task<IActionResult> ObtenerPorEdad(int edad)
+    {
+    var estudiantes = await _service.ObtenerPorEdad(edad);
+
+    if (estudiantes.Count == 0)
+        return NotFound(new { Message = "No existen estudiantes con esa edad." });
+
+    return Ok(estudiantes);
+    }
+
     [HttpGet("{id:guid}")]
     public async Task<IActionResult> ObtenerPorId(Guid id)
     {
