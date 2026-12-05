@@ -46,7 +46,7 @@ public class EstudianteController : ControllerBase
     }
 
     [HttpPost]
-    public async Task<IActionResult> Crear(CrearEstudianteDto dto)
+    public async Task<IActionResult> Crear(EstudianteCreateDto dto)
     {
         var (estudiante, error) = await _service.Crear(dto);
 
@@ -62,7 +62,7 @@ public class EstudianteController : ControllerBase
     [HttpPatch("{id:guid}")]
     public async Task<IActionResult> ActualizarParcialmente(
         Guid id,
-        ActualizarEstudianteDto dto)
+        EstudiantePatchDto dto)
     {
         var (estudiante, error) = await _service.Actualizar(id, dto);
 

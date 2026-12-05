@@ -1,7 +1,7 @@
 
 namespace SistemaRegistroEstudiantes.Modules.Estudiantes.Dtos;
 
-public class CrearEstudianteDto
+public class EstudianteCreateDto
 {
     public required string Nombre { get; set; }
 

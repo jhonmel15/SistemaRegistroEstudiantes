@@ -1,6 +1,6 @@
 namespace SistemaRegistroEstudiantes.Modules.Estudiantes.Dtos;
 
-public class ActualizarEstudianteDto
+public class EstudiantePatchDto
 {
     public string? Nombre { get; set; }
    

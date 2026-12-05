@@ -25,7 +25,7 @@ public class EstudianteService
     }
 
     public async Task<(Estudiante? Estudiante, string? Error)> Crear(
-        CrearEstudianteDto dto)
+        EstudianteCreateDto dto)
     {
         if (string.IsNullOrWhiteSpace(dto.Nombre) ||
             string.IsNullOrWhiteSpace(dto.Apellido) ||
@@ -61,7 +61,7 @@ public class EstudianteService
 
     public async Task<(Estudiante? Estudiante, string? Error)> Actualizar(
         Guid id,
-        ActualizarEstudianteDto dto)
+        EstudiantePatchDto dto)
     {
         var estudiante = await _repository.ObtenerPorId(id);
 
