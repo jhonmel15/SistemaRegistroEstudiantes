@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using SistemaRegistroEstudiantes.Modules.Estudiantes.Dtos;
 using SistemaRegistroEstudiantes.Modules.Estudiantes.Services;
 
-namespace SistemaRegistroEstudiantes.Controllers;
+namespace SistemaRegistroEstudiantes.Modules.Estudiantes.Controllers;
 
 [ApiController]
 [Route("api/estudiantes")]
