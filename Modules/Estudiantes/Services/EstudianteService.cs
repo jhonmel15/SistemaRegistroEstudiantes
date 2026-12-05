@@ -32,7 +32,7 @@ public class EstudianteService
      return estudiantes.Select(ToResponseDto).ToList();
     }
     
-    public async Task<(Estudiante? Estudiante, string? Error)> Crear(
+    public async Task<(EstudianteResponseDto? Estudiante, string? Error)> Crear(
         EstudianteCreateDto dto)
     {
         if (string.IsNullOrWhiteSpace(dto.Nombre) ||
@@ -64,10 +64,10 @@ public class EstudianteService
 
         await _repository.Crear(estudiante);
 
-        return (estudiante, null);
+        return (ToResponseDto(estudiante), null);
     }
 
-    public async Task<(Estudiante? Estudiante, string? Error)> Actualizar(
+    public async Task<(EstudianteResponseDto? Estudiante, string? Error)> Actualizar(
         Guid id,
         EstudiantePatchDto dto)
     {
@@ -129,7 +129,7 @@ public class EstudianteService
 
         await _repository.Actualizar(estudiante);
 
-        return (estudiante, null);
+        return (ToResponseDto(estudiante), null);
     }
 
     public async Task<bool> Eliminar(Guid id)
