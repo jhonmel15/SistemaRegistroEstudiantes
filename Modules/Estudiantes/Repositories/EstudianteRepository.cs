@@ -5,11 +5,11 @@ using SistemaRegistroEstudiantes.Modules.Estudiantes.Entities;
 
 namespace SistemaRegistroEstudiantes.Modules.Estudiantes.Repositories;
 
-public class EstudiantesRepository
+public class EstudianteRepository
 {
     private readonly AppDbContext _context;
 
-    public EstudiantesRepository(AppDbContext context)
+    public EstudianteRepository(AppDbContext context)
     {
         _context = context;
     }

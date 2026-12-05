@@ -4,13 +4,13 @@ using SistemaRegistroEstudiantes.Modules.Estudiantes.Services;
 
 namespace SistemaRegistroEstudiantes.Modules.Estudiantes;
 
-public static class EstudiantesModule
+public static class EstudianteModule
 {
-    public static IServiceCollection AddEstudiantesModule(
+    public static IServiceCollection AddEstudianteModule(
         this IServiceCollection services)
     {
-        services.AddScoped<EstudiantesRepository>();
-        services.AddScoped<EstudiantesService>();
+        services.AddScoped<EstudianteRepository>();
+        services.AddScoped<EstudianteService>();
 
         return services;
     }

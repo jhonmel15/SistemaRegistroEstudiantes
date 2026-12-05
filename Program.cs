@@ -12,7 +12,7 @@ var connectionString =
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(connectionString));
 
-builder.Services.AddEstudiantesModule();
+builder.Services.AddEstudianteModule();
 builder.Services.AddControllers();
 
 var app = builder.Build();
@@ -29,7 +29,7 @@ app.MapGet("/api", () =>
 
 app.MapGet("/api/estudiantes-por-edad", async (
     int edad,
-    EstudiantesService service) =>
+    EstudianteService service) =>
 {
     var estudiantes = await service.ObtenerPorEdad(edad);
 

@@ -5,11 +5,11 @@ using SistemaRegistroEstudiantes.Modules.Estudiantes.Repositories;
 
 namespace SistemaRegistroEstudiantes.Modules.Estudiantes.Services;
 
-public class EstudiantesService
+public class EstudianteService
 {
-    private readonly EstudiantesRepository _repository;
+    private readonly EstudianteRepository _repository;
 
-    public EstudiantesService(EstudiantesRepository repository)
+    public EstudianteService(EstudianteRepository repository)
     {
         _repository = repository;
     }

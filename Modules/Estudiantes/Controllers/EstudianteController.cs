@@ -7,11 +7,11 @@ namespace SistemaRegistroEstudiantes.Modules.Estudiantes.Controllers;
 
 [ApiController]
 [Route("api/estudiantes")]
-public class EstudiantesController : ControllerBase
+public class EstudianteController : ControllerBase
 {
-    private readonly EstudiantesService _service;
+    private readonly EstudianteService _service;
 
-    public EstudiantesController(EstudiantesService service)
+    public EstudianteController(EstudianteService service)
     {
         _service = service;
     }
