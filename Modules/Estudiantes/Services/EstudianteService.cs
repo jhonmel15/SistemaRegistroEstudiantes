@@ -60,69 +60,46 @@ public class EstudianteService
     }
 
     public async Task<(EstudianteResponseDto? Estudiante, string? Error)> Actualizar(
-        Guid id,
-        EstudiantePatchDto dto)
+    Guid id,
+    EstudiantePatchDto dto)
+{
+    var estudiante = await _repository.ObtenerPorId(id);
+
+    if (estudiante is null)
     {
-        var estudiante = await _repository.ObtenerPorId(id);
-
-        if (estudiante is null)
-        {
-            return (null, "Estudiante no encontrado.");
-        }
-
-        if (dto.Nombre is not null)
-        {
-            if (string.IsNullOrWhiteSpace(dto.Nombre))
-                return (null, "El nombre no puede estar vacío.");
-
-            estudiante.Nombre = dto.Nombre;
-        }
-
-        if (dto.Apellido is not null)
-        {
-            if (string.IsNullOrWhiteSpace(dto.Apellido))
-                return (null, "El apellido no puede estar vacío.");
-
-            estudiante.Apellido = dto.Apellido;
-        }
-
-        if (dto.Matricula is not null)
-        {
-            if (string.IsNullOrWhiteSpace(dto.Matricula))
-                return (null, "La matrícula no puede estar vacía.");
-
-            var matriculaExistente =
-                await _repository.ObtenerPorMatricula(dto.Matricula);
-
-            if (matriculaExistente is not null &&
-                matriculaExistente.Id != id)
-            {
-                return (null, "La matrícula ya pertenece a otro estudiante.");
-            }
-
-            estudiante.Matricula = dto.Matricula;
-        }
-
-        if (dto.Carrera is not null)
-        {
-            if (string.IsNullOrWhiteSpace(dto.Carrera))
-                return (null, "La carrera no puede estar vacía.");
-
-            estudiante.Carrera = dto.Carrera;
-        }
-
-        if (dto.Edad.HasValue)
-        {
-            if (dto.Edad.Value <= 0)
-                return (null, "La edad debe ser mayor que cero.");
-
-            estudiante.Edad = dto.Edad.Value;
-        }
-
-        await _repository.Actualizar(estudiante);
-
-        return (ToResponseDto(estudiante), null);
+        return (null, "Estudiante no encontrado.");
     }
+
+    if (dto.Nombre is not null)
+        estudiante.Nombre = dto.Nombre;
+
+    if (dto.Apellido is not null)
+        estudiante.Apellido = dto.Apellido;
+
+    if (dto.Matricula is not null)
+    {
+        var matriculaExistente =
+            await _repository.ObtenerPorMatricula(dto.Matricula);
+
+        if (matriculaExistente is not null &&
+            matriculaExistente.Id != id)
+        {
+            return (null, "La matrícula ya pertenece a otro estudiante.");
+        }
+
+        estudiante.Matricula = dto.Matricula;
+    }
+
+    if (dto.Carrera is not null)
+        estudiante.Carrera = dto.Carrera;
+
+    if (dto.Edad.HasValue)
+        estudiante.Edad = dto.Edad.Value;
+
+    await _repository.Actualizar(estudiante);
+
+    return (ToResponseDto(estudiante), null);
+}
 
     public async Task<bool> Eliminar(Guid id)
     {
