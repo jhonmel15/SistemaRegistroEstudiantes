@@ -35,14 +35,6 @@ public class EstudianteService
     public async Task<(EstudianteResponseDto? Estudiante, string? Error)> Crear(
         EstudianteCreateDto dto)
     {
-        if (string.IsNullOrWhiteSpace(dto.Nombre) ||
-            string.IsNullOrWhiteSpace(dto.Apellido) ||
-            string.IsNullOrWhiteSpace(dto.Matricula) ||
-            string.IsNullOrWhiteSpace(dto.Carrera) ||
-            dto.Edad <= 0)
-        {
-            return (null, "Todos los campos son obligatorios y la edad debe ser mayor que cero.");
-        }
 
         var matriculaExistente =
             await _repository.ObtenerPorMatricula(dto.Matricula);
