@@ -20,6 +20,9 @@ public class AppDbContext : DbContext
         modelBuilder.Entity<Estudiante>(entity =>
         {
             entity.HasKey(e => e.Id);
+            
+            entity.Property(e => e.Uuid)
+                .HasDefaultValueSql("gen_random_uuid()");
 
             entity.Property(e => e.Nombre)
                 .IsRequired()

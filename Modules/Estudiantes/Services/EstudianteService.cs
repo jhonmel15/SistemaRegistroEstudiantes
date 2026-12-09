@@ -20,9 +20,9 @@ public class EstudianteService
      return estudiantes.Select(ToResponseDto).ToList();
     }
 
-    public async Task<EstudianteResponseDto?> ObtenerPorId(Guid id)
+    public async Task<EstudianteResponseDto?> ObtenerPorUuid(Guid uuid)
     {
-     var estudiante = await _repository.ObtenerPorId(id);
+     var estudiante = await _repository.ObtenerPorUuid(uuid);
      return estudiante is null ? null : ToResponseDto(estudiante);
     }
 
@@ -46,7 +46,7 @@ public class EstudianteService
 
         var estudiante = new Estudiante
         {
-            Id = Guid.NewGuid(),
+            
             Nombre = dto.Nombre,
             Apellido = dto.Apellido,
             Matricula = dto.Matricula,
@@ -60,10 +60,10 @@ public class EstudianteService
     }
 
     public async Task<(EstudianteResponseDto? Estudiante, string? Error)> Actualizar(
-    Guid id,
+    Guid uuid,
     EstudiantePatchDto dto)
 {
-    var estudiante = await _repository.ObtenerPorId(id);
+    var estudiante = await _repository.ObtenerPorUuid(uuid);
 
     if (estudiante is null)
     {
@@ -82,7 +82,7 @@ public class EstudianteService
             await _repository.ObtenerPorMatricula(dto.Matricula);
 
         if (matriculaExistente is not null &&
-            matriculaExistente.Id != id)
+            matriculaExistente.Uuid != uuid)
         {
             return (null, "La matrícula ya pertenece a otro estudiante.");
         }
@@ -101,9 +101,9 @@ public class EstudianteService
     return (ToResponseDto(estudiante), null);
 }
 
-    public async Task<bool> Eliminar(Guid id)
+    public async Task<bool> Eliminar(Guid uuid)
     {
-        var estudiante = await _repository.ObtenerPorId(id);
+        var estudiante = await _repository.ObtenerPorUuid(uuid);
 
         if (estudiante is null)
         {
@@ -115,36 +115,12 @@ public class EstudianteService
         return true;
     }
 
-
-    public async Task<(Estudiante? Estudiante, string? Error)> ActualizarCarrera(
-        Guid id,
-        string carrera)
-    {
-        var estudiante = await _repository.ObtenerPorId(id);
-
-        if (estudiante is null)
-        {
-            return (null, "Estudiante no encontrado.");
-        }
-
-        if (string.IsNullOrWhiteSpace(carrera))
-        {
-            return (null, "La carrera es obligatoria.");
-        }
-
-        estudiante.Carrera = carrera;
-
-        await _repository.Actualizar(estudiante);
-
-        return (estudiante, null);
-    }
-
     private static EstudianteResponseDto ToResponseDto(Estudiante estudiante)
     
     {
      return new EstudianteResponseDto
     {
-        Id = estudiante.Id,
+        Uuid = estudiante.Uuid,
         Nombre = estudiante.Nombre,
         Apellido = estudiante.Apellido,
         Matricula = estudiante.Matricula,

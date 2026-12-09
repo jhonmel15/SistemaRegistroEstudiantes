@@ -2,7 +2,7 @@ namespace SistemaRegistroEstudiantes.Modules.Estudiantes.Dtos;
 
 public class EstudianteResponseDto
 {
-    public Guid Id { get; set; }
+    public Guid Uuid { get; set; }
     public string Nombre { get; set; } = string.Empty;
     public string Apellido { get; set; } = string.Empty;
     public string Matricula { get; set; } = string.Empty;

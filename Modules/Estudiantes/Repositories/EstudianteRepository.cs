@@ -21,10 +21,10 @@ public class EstudianteRepository
             .ToListAsync();
     }
 
-    public async Task<Estudiante?> ObtenerPorId(Guid id)
+    public async Task<Estudiante?> ObtenerPorUuid(Guid uuid)
     {
-        return await _context.Estudiantes
-            .FirstOrDefaultAsync(e => e.Id == id);
+    return await _context.Estudiantes
+        .FirstOrDefaultAsync(e => e.Uuid == uuid);
     }
 
     public async Task<Estudiante?> ObtenerPorMatricula(string matricula)

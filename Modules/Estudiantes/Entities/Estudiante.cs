@@ -1,9 +1,10 @@
-
 namespace SistemaRegistroEstudiantes.Modules.Estudiantes.Entities;
 
-public record Estudiante
+public class Estudiante
 {
-    public Guid Id { get; init; } = Guid.NewGuid();
+    public int Id { get; set; }
+
+    public Guid Uuid { get; set; }
 
     public required string Nombre { get; set; }
 

@@ -34,10 +34,10 @@ public class EstudianteController : ControllerBase
     return Ok(estudiantes);
     }
 
-    [HttpGet("{id:guid}")]
-    public async Task<IActionResult> ObtenerPorId(Guid id)
+    [HttpGet("{uuid:guid}")]
+    public async Task<IActionResult> ObtenerPorUuid(Guid uuid)
     {
-        var estudiante = await _service.ObtenerPorId(id);
+        var estudiante = await _service.ObtenerPorUuid(uuid);
 
         if (estudiante is null)
             return NotFound(new { Message = "Estudiante no encontrado" });
@@ -54,17 +54,17 @@ public class EstudianteController : ControllerBase
             return BadRequest(new { Message = error });
 
         return CreatedAtAction(
-            nameof(ObtenerPorId),
-            new { id = estudiante!.Id },
+            nameof(ObtenerPorUuid),
+            new { uuid = estudiante!.Uuid },
             estudiante);
     }
 
-    [HttpPatch("{id:guid}")]
+    [HttpPatch("{uuid:guid}")]
     public async Task<IActionResult> ActualizarParcialmente(
-        Guid id,
+        Guid uuid,
         EstudiantePatchDto dto)
     {
-        var (estudiante, error) = await _service.Actualizar(id, dto);
+        var (estudiante, error) = await _service.Actualizar(uuid, dto);
 
         if (error is not null)
         {
@@ -77,10 +77,10 @@ public class EstudianteController : ControllerBase
         return Ok(estudiante);
     }
 
-    [HttpDelete("{id:guid}")]
-    public async Task<IActionResult> Eliminar(Guid id)
+    [HttpDelete("{uuid:guid}")]
+    public async Task<IActionResult> Eliminar(Guid uuid)
     {
-        var eliminado = await _service.Eliminar(id);
+        var eliminado = await _service.Eliminar(uuid);
 
         if (!eliminado)
             return NotFound(new { Message = "Estudiante no encontrado" });
