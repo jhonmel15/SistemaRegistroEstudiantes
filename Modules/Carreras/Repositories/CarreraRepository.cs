@@ -32,6 +32,12 @@ public class CarreraRepository
             .FirstOrDefaultAsync(c => c.Codigo == codigo);
     }
 
+    public async Task<bool> TieneEstudiantes(int carreraId)
+    {
+        return await _context.Estudiantes
+            .AnyAsync(e => e.CarreraId == carreraId);
+    }
+
     public async Task Crear(Carrera carrera)
     {
         await _context.Carreras.AddAsync(carrera);
