@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using SistemaRegistroEstudiantes.Data;
 using SistemaRegistroEstudiantes.Modules.Estudiantes;
+using SistemaRegistroEstudiantes.Exceptions;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -11,6 +12,8 @@ builder.Services.AddEstudianteModule();
 builder.Services.AddControllers();
 
 var app = builder.Build();
+
+app.UseMiddleware<GlobalExceptionMiddleware>();
 app.MapControllers();
 
 app.Run("http://localhost:1515");
