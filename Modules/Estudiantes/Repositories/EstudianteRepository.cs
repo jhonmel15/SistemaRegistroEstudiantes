@@ -1,4 +1,3 @@
-
 using Microsoft.EntityFrameworkCore;
 using SistemaRegistroEstudiantes.Data;
 using SistemaRegistroEstudiantes.Modules.Estudiantes.Entities;
@@ -17,14 +16,16 @@ public class EstudianteRepository
     public async Task<List<Estudiante>> ObtenerTodos()
     {
         return await _context.Estudiantes
+            .Include(e => e.Carrera)
             .AsNoTracking()
             .ToListAsync();
     }
 
     public async Task<Estudiante?> ObtenerPorUuid(Guid uuid)
     {
-    return await _context.Estudiantes
-        .FirstOrDefaultAsync(e => e.Uuid == uuid);
+        return await _context.Estudiantes
+            .Include(e => e.Carrera)
+            .FirstOrDefaultAsync(e => e.Uuid == uuid);
     }
 
     public async Task<Estudiante?> ObtenerPorMatricula(string matricula)
@@ -36,8 +37,18 @@ public class EstudianteRepository
     public async Task<List<Estudiante>> ObtenerPorEdad(int edad)
     {
         return await _context.Estudiantes
+            .Include(e => e.Carrera)
             .AsNoTracking()
             .Where(e => e.Edad > edad)
+            .ToListAsync();
+    }
+
+    public async Task<List<Estudiante>> ObtenerPorCarrera(int carreraId)
+    {
+        return await _context.Estudiantes
+            .Include(e => e.Carrera)
+            .AsNoTracking()
+            .Where(e => e.CarreraId == carreraId)
             .ToListAsync();
     }
 
@@ -47,9 +58,10 @@ public class EstudianteRepository
         await _context.SaveChangesAsync();
     }
 
-    public async Task Actualizar(Estudiante estudiante)
+    // El estudiante ya viene rastreado por EF desde ObtenerPorUuid,
+    // por eso solo hace falta guardar los cambios.
+    public async Task Actualizar()
     {
-        _context.Estudiantes.Update(estudiante);
         await _context.SaveChangesAsync();
     }
 

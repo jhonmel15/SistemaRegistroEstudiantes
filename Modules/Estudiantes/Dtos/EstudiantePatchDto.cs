@@ -19,10 +19,7 @@ public class EstudiantePatchDto
     [MaxLength(30, ErrorMessage = "La matrícula no puede tener más de 30 caracteres")]
     public string? Matricula { get; set; }
 
-    [MinLength(1, ErrorMessage = "La carrera no puede estar vacía")]
-    [RegularExpression(@".*\S.*", ErrorMessage = "La carrera no puede estar vacía")]
-    [MaxLength(150, ErrorMessage = "La carrera no puede tener más de 150 caracteres")]
-    public string? Carrera { get; set; }
+    public Guid? CarreraUuid { get; set; }
 
     [Range(1, int.MaxValue, ErrorMessage = "La edad debe ser mayor que cero")]
     public int? Edad { get; set; }

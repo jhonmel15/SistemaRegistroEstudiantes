@@ -17,8 +17,7 @@ public class EstudianteCreateDto
     public required string Matricula { get; set; }
 
     [Required(ErrorMessage = "La carrera es requerida")]
-    [MaxLength(150, ErrorMessage = "La carrera no puede tener más de 150 caracteres")]
-    public required string Carrera { get; set; }
+    public required Guid CarreraUuid { get; set; }
 
     [Range(1, int.MaxValue, ErrorMessage = "La edad debe ser mayor que cero")]
     public required int Edad { get; set; }

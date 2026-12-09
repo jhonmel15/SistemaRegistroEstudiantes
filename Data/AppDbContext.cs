@@ -64,12 +64,16 @@ public class AppDbContext : DbContext
             entity.HasIndex(e => e.Matricula)
                 .IsUnique();
 
-            entity.Property(e => e.Carrera)
-                .IsRequired()
-                .HasMaxLength(150);
-
             entity.Property(e => e.Edad)
                 .IsRequired();
+
+            entity.HasOne(e => e.Carrera)
+                .WithMany(c => c.Estudiantes)
+                .HasForeignKey(e => e.CarreraId)
+                .IsRequired()
+                .OnDelete(DeleteBehavior.Restrict);   
+                
+                 
         });
     }
 }

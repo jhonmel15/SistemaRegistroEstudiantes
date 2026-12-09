@@ -1,3 +1,5 @@
+using SistemaRegistroEstudiantes.Modules.Carreras.Entities;
+
 namespace SistemaRegistroEstudiantes.Modules.Estudiantes.Entities;
 
 public class Estudiante
@@ -12,7 +14,9 @@ public class Estudiante
 
     public required string Matricula { get; set; }
 
-    public required string Carrera { get; set; }
-
     public required int Edad { get; set; }
+
+    public int CarreraId { get; set; }
+
+    public Carrera Carrera { get; set; } = null!;
 }
