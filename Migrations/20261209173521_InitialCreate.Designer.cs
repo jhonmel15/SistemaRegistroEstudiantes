@@ -12,8 +12,8 @@ using SistemaRegistroEstudiantes.Data;
 namespace SistemaRegistroEstudiantes.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261024205554_CrearTablaEstudiantes")]
-    partial class CrearTablaEstudiantes
+    [Migration("20261209173521_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -27,9 +27,11 @@ namespace SistemaRegistroEstudiantes.Migrations
 
             modelBuilder.Entity("SistemaRegistroEstudiantes.Modules.Estudiantes.Entities.Estudiante", b =>
                 {
-                    b.Property<Guid>("Id")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Apellido")
                         .IsRequired()
@@ -53,6 +55,11 @@ namespace SistemaRegistroEstudiantes.Migrations
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
+
+                    b.Property<Guid>("Uuid")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasDefaultValueSql("gen_random_uuid()");
 
                     b.HasKey("Id");
 
