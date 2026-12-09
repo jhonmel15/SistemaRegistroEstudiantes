@@ -22,6 +22,37 @@ namespace SistemaRegistroEstudiantes.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("SistemaRegistroEstudiantes.Modules.Carreras.Entities.Carrera", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Codigo")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)");
+
+                    b.Property<Guid>("Uuid")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasDefaultValueSql("gen_random_uuid()");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Codigo")
+                        .IsUnique();
+
+                    b.ToTable("Carreras");
+                });
+
             modelBuilder.Entity("SistemaRegistroEstudiantes.Modules.Estudiantes.Entities.Estudiante", b =>
                 {
                     b.Property<int>("Id")
@@ -35,10 +66,8 @@ namespace SistemaRegistroEstudiantes.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
 
-                    b.Property<string>("Carrera")
-                        .IsRequired()
-                        .HasMaxLength(150)
-                        .HasColumnType("character varying(150)");
+                    b.Property<int>("CarreraId")
+                        .HasColumnType("integer");
 
                     b.Property<int>("Edad")
                         .HasColumnType("integer");
@@ -60,10 +89,28 @@ namespace SistemaRegistroEstudiantes.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("CarreraId");
+
                     b.HasIndex("Matricula")
                         .IsUnique();
 
                     b.ToTable("Estudiantes");
+                });
+
+            modelBuilder.Entity("SistemaRegistroEstudiantes.Modules.Estudiantes.Entities.Estudiante", b =>
+                {
+                    b.HasOne("SistemaRegistroEstudiantes.Modules.Carreras.Entities.Carrera", "Carrera")
+                        .WithMany("Estudiantes")
+                        .HasForeignKey("CarreraId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Carrera");
+                });
+
+            modelBuilder.Entity("SistemaRegistroEstudiantes.Modules.Carreras.Entities.Carrera", b =>
+                {
+                    b.Navigation("Estudiantes");
                 });
 #pragma warning restore 612, 618
         }
